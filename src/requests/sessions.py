@@ -386,7 +386,10 @@ class Session(SessionRedirectMixin):
         "trust_env",
         "max_redirects",
     ]
-
+    """
+        【设计模式：工厂模式】Session 作为请求对象的工厂，统一创建 Request/Response 实例
+        同时实现【单例模式】：一个 Session 对应一个连接池，复用 TCP 连接
+        """
     def __init__(self):
         #: A case-insensitive dictionary of headers to be sent on each
         #: :class:`Request <Request>` sent from this
